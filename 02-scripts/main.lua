@@ -15,7 +15,7 @@ local CONFIG = {
 -- Service references
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Workspace = game:GetService("Workspace")
-local Team = game:GetService("Teams")
+local Teams = game:GetService("Teams")
 local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 
@@ -39,8 +39,8 @@ local restPoint = Workspace:FindFirstChild("RestPoint")
 local drinkVertex = Workspace:FindFirstChild("DrinkVertex")
 
 -- Remote events
-local drinkEvent = ReplicatedStorage:WaitForChild("ReplicatedStorage"):WaitForChild("RemoteEvents"):WaitForChild("DrinkEvent")
-local respawnEvent = ReplicatedStorage:WaitForChild("ReplicatedStorage"):WaitForChild("RemoteEvents"):WaitForChild("RespawnEvent")
+local drinkEvent = ReplicatedStorage:WaitForChild("RemoteEvents"):WaitForChild("DrinkEvent")
+local respawnEvent = ReplicatedStorage:WaitForChild("RemoteEvents"):WaitForChild("RespawnEvent")
 
 -- Hydratation display (client)
 local healthDisplay = Instance.new("IntValue")
@@ -63,8 +63,7 @@ local function playSplash()
 		clone.Rate = 20
 		clone.Speed = NumberRange.new(2, 5)
 		clone.Color = ColorSequence.new(Color3.fromRGB(100, 180, 255))
-		clone.Parent = drinkVertex or Instance.new("Part")
-		clone.Parent = drinkVertex or nil
+		clone.Parent = drinkVertex
 	end
 end
 
@@ -103,7 +102,6 @@ local function onTimerTick()
 		celebration.Rate = 50
 		celebration.Color = ColorSequence.new(Color3.fromRGB(255, 200, 100))
 		celebration.Parent = Workspace
-		celebration.Parent = restPoint or nil
 		print("🎉 Score wave! Hydration: " .. state.health)
 	end
 end
@@ -116,7 +114,7 @@ local function onCharacterMovement(character)
 	local dist = (root.Position - rest).Magnitude
 	if dist > CONFIG.boundaryRadius then
 		-- Auto-return to shore
-		character:SetPrimaryAssetId("start")
+		
 		root.CFrame = restPoint.CFrame
 		-- Flash warning
 		local warn = Instance.new("SurfaceGui")
@@ -124,7 +122,7 @@ local function onCharacterMovement(character)
 		warn.Size = UDim2.new(1, 0, 1, 0)
 		warn.BackgroundColor3 = Color3.fromRGB(255, 100, 100)
 		warn.Parent = root
-		wait(1)
+		task.wait(1)
 		warn:Destroy()
 	end
 end
