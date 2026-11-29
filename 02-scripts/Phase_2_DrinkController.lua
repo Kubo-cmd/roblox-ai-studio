@@ -50,9 +50,11 @@ local function onDrink(vertex, player)
     state.health = math.min(state.health + state.drinkAmount, state.maxHydration)
 
     -- Tell client to update display
-    if Players:GetPlayerFromCharacter(player.Character) then
-        ReplicatedStorage.RemoteEvents.DrinkEvent:FireClient(player, state.health)
-    end
+    	local remoteEvents = ReplicatedStorage:WaitForChild("RemoteEvents")
+    	local drinkRemote = remoteEvents:WaitForChild("DrinkEvent")
+    	if Players:GetPlayerFromCharacter(player.Character) then
+    		drinkRemote:FireClient(player, state.health)
+    	end
 
     -- Trigger splash
     playSplash()

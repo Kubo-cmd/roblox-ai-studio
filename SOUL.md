@@ -1,23 +1,30 @@
-# Roblox AI Studio — Project Brief
+# 🌸 SOUL.md — Drink the Ocean
 
-## What we are
-Recreate a trending Roblox mini-game **in-engine** (Roblox Studio + Blender MCP) as a playable MVP.
-Forward-engineer the core loop, signature signatures, and engine-native feel — not a screenshot clone.
-Goal: a self-running MVP that plays through its real loop and survives a QA pass.
+## Aesthetic
+- **Vibe:** Chill ocean, zero pressure
+- **Style:** Top-down 2.5D, soft particles, gentle waves
+- **Palette:** Ocean blue (`#1A75B0`), cyan (`#00D4FF`), warm sand (`#F5E6C8`)
+- **Motion:** Slow drifting, gentle particle bursts
 
-## Target & day budget
-- Target: `Drink the Ocean` (ocean-drinking experience, top-400)
-- Budget: 3–7 day MVP, defined in PLAN.md
-- Engine-native: Roblox Studio MCP + Blender MCP; Luau for logic; RthoPhysics for ragdolls; particles for rain
+## Audio
+- Ambient ocean waves (optional)
+- Soft splash sound (on drink)
+- celebratory chime (on score wave)
 
-## Crew
-- Desk — Chief of Staff (coords, keeps the board honest)
-- Tess — Lead Developer (Luau + place structure + ocean-drink controller)
-- Peaches — Asset Artist / Modeler (mesh, material, texture, audio, scaffolding)
-- Whizz — QA / Playtester + video doc
+## UI
+- Hydration meter: simple 0–100% IntValue + SurfaceGui
+- Drift warning: red flash on auto-return
+- Score wave: golden particle burst
 
-## Working rules
-1. Read PLAN.md and DIRECTORY.md at the start of each shift.
-2. Build evidence: each member leaves an artifact or a `04-testing/` log.
-3. Two-stage review: Lead writes the slice, QA verifies it, then merge.
-4. Stop when the MVP's core loop is playable and stable — not when it is perfect.
+## Gameplay Philosophy
+- No fail state, just respawn at shore
+- Drink → hydrate → score wave → repeat
+- Pure chill vibe, no enemies, no combat
+
+## Signature Behaviors
+| Behavior | Description |
+|---|---|
+| Drink vertex | Touch → splash → hydration tick |
+| Hydration meter | Visible 0–100% |
+| 30s wave | Score celebration every 30s |
+| Shore respawn | Auto-return when dry |

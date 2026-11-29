@@ -1,8 +1,23 @@
-# Project place file
-/roblox-ai-studio.rbxlx
-
-# Roblox Studio lock files
-/*.rbxlx.lock
-/*.rbxl.lock
-
+# Roblox Studio / Rojo
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
 sourcemap.json
+/build/
+
+# Logs
+*.log
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs (Rojo)
+*.rbxl
+*.rbxlx
