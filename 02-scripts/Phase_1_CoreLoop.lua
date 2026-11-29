@@ -43,8 +43,9 @@ if restPoint then restPoint.Transparency = 0 end
 if drinkVertex then drinkVertex.Transparency = 0 end
 
 -- Remote events
-local drinkEvent = ReplicatedStorage:WaitForChild("RemoteEvents"):WaitForChild("DrinkEvent")
-local respawnEvent = ReplicatedStorage:WaitForChild("RemoteEvents"):WaitForChild("RespawnEvent")
+local remoteEvents = ReplicatedStorage:WaitForChild("RemoteEvents")
+local drinkEvent = remoteEvents:WaitForChild("DrinkEvent")
+local respawnEvent = remoteEvents:WaitForChild("RespawnEvent")
 
 -- Hydratation display (client)
 local healthDisplay = Instance.new("IntValue")
@@ -71,26 +72,17 @@ local function playSplash()
 	end
 end
 
--- Handle drink from water surface
-local function onDrink(vertex)
-	local now = tick()
-	if now - state.lastTouch < CONFIG.drinkCooldown then return end
-	state.lastTouch = now
-	state.drinkCooldown = CONFIG.drinkCooldown
-
-	-- Increment hydration
-	state.health = math.min(state.health + 1, CONFIG.maxHydration)
-	healthDisplay.Value = state.health
-
-	-- Trigger splash
-	playSplash()
-end
 
 -- Handle respawn
 local function handleRespawn(player)
 	state.isDead = false
-	player.Character.AdditionalCCD = true
-	player.Character.HumanoidRootPart.CFrame = restPoint.CFrame
+	local humanoid = player.Character:FindFirstChildOfClass("Humanoid")
+	local root = player.Character:FindFirstChild("HumanoidRootPart")
+	if root then
+		root.CFrame = restPoint.CFrame
+		-- Add CCD for smooth turning
+		humanoid and (humanoid.AdditionalCCD = true)
+	end
 end
 
 -- Timer tick (called every 30 seconds)
@@ -108,6 +100,21 @@ local function onTimerTick()
 		celebration.Parent = Workspace
 		print("🎉 Score wave! Hydration: " .. state.health)
 	end
+end
+
+-- Handle drink from water surface
+local function onDrink(vertex)
+	local now = tick()
+	if now - state.lastTouch < CONFIG.drinkCooldown then return end
+	state.lastTouch = now
+	state.drinkCooldown = CONFIG.drinkCooldown
+
+	-- Increment hydration
+	state.health = math.min(state.health + 1, CONFIG.maxHydration)
+	healthDisplay.Value = state.health
+
+	-- Trigger splash
+	playSplash()
 end
 
 -- Drift detection
@@ -151,11 +158,6 @@ game:GetService("RunService").Heartbeat:Connect(function(dt)
 		end
 	end
 
-	-- Drop player if dead
-	if state.isDead then
-		handleRespawn(state.player)
-		state.isDead = false
-	end
 end)
 
 -- Client-side: touch input for drinking

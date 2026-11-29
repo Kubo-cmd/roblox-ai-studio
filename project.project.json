@@ -1,0 +1,88 @@
+{
+  "name": "DrinkTheOcean",
+  "tree": {
+    "$className": "DataModel",
+    "Lighting": {
+      "$className": "Lighting",
+      "$properties": {
+        "Ambient": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Brightness": 2.0,
+        "GlobalShadows": true,
+        "Outlines": false,
+        "Technology": "Voxel"
+      }
+    },
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "ReplicatedFirst": {
+        "$className": "Folder",
+        "Scripts": {
+          "$className": "Folder",
+          "MainController": {
+            "$path": "./02-scripts/Phase_1_CoreLoop.lua"
+          }
+        }
+      }
+    },
+    "SoundService": {
+      "$className": "SoundService",
+      "$properties": {
+        "RespectFilteringEnabled": true
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "Folder",
+        "Client": {
+          "$path": "./02-scripts/Phase_2_DrinkController.lua"
+        }
+      }
+    },
+    "Workspace": {
+      "$className": "Workspace",
+      "Baseplate": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "Color": [
+            0.38823,
+            0.37254,
+            0.38823
+          ],
+          "Locked": true,
+          "Position": [
+            0.0,
+            -10.0,
+            0.0
+          ],
+          "Size": [
+            512.0,
+            20.0,
+            512.0
+          ]
+        }
+      },
+      "Ocean": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": false,
+          "Position": [
+            0.0,
+            5.0,
+            0.0
+          ],
+          "Size": [
+            512.0,
+            10.0,
+            512.0
+          ]
+        }
+      }
+    }
+  }
+}
