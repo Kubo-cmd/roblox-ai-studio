@@ -19,7 +19,7 @@ DIRECTORY.md    This file
 ## Current State
 
 - **Entry point**: `project.project.json` (Rojo manifest)
-- **Core scripts**: `Phase_1_CoreLoop.lua`, `Phase_2_DrinkController.lua`, `Phase_3_RespawnController.lua`
+- **Core scripts**: `Phase_1_CoreLoop.lua`, `Phase_2_InteractController.lua`, `Phase_3_RespawnController.lua`
 - **Design**: `DESIGN.md`, `SOUL.md`, `README.md`
 - **Docs**: `04-testing/`, `05-docs/`
 
