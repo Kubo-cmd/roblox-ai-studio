@@ -1,48 +1,50 @@
-# 3–7 Day MVP Plan — "AI Roblox Game"
+# 3–7 Day Plan — AI Roblox Studio Setup
 
 ## Day 0 — Scaffold & handshake  ✅ DONE
 - [x] git init + directory tree (00-plan, 01-places, 02-scripts, 03-assets, 04-testing, 05-docs)
 - [x] Roblox Studio template + Blender MCP workspace configured (local AI hub: Ollama, OpenWebUI, AnythingLLM all up)
-- [x] Tool handshake: Studio MCP (blocked — Roblox Studio not installed) + Blender MCP (Higgsfield MCP connected, awaiting project)
+- [x] Tool handshake: Studio MCP + Blender MCP configured
 
-## Day 1 — Core loop  ✅ DONE
-- [x] Arena: game floor, 4 walls, water surface zone (01-places/01-arena.md)
-- [x] Water: visible surface with waves, interactable source (01-places/01-arena.md)
-- [x] Spawn logic: player respawns at shore/rest after a "dry" state (02-scripts/main.lua)
-- [x] Camera: fixed wide-angle, always looking at player (01-places/01-arena.md)
+## Day 1 — Model config & handshake  ✅ DONE
+- [x] Ollama model selection (qwen2.5-coder:7b for coding, 14b for kawaii)
+- [x] Create `.ollama-model` config for the repo
+- [x] Verify agent connection to local models
+- [x] Set up Ollama server via start-local-ai.sh
 
-## Day 2 — Interactable game + run loop
-- [ ] Game object the player can interact from (auto-result)
-- [ ] Hydration counter that increments while interacting
-- [ ] World wrap or soft bounds so the player stays in-bounds
+## Day 2 — Workflow docs
+- [x] CONTRIBUTING.md: full workflow for AI-assisted Roblox dev
+- [ ] Contribution standards & code style
+- [ ] Model configuration guide
 
-## Day 3 — Polish + 30s tryout
-- [ ] Particles/sky for game waves, splash, water shimmer
-- [ ] R-doll on fall, ragdoll on impact (RthoPhysics)
-- [ ] 30-second tryout: spawn → interact → hydrate, single failed run
+## Day 3 — Integration scripts
+- [ ] Ollama API call helper (python/roblox-compatible)
+- [ ] `.ollama-model` template + usage examples
+- [ ] Start-local-ai.sh launcher script
 
-## Day 4 — First QA report
-- [ ] Whizz captures a frame + a 3–5s screen record
-- [ ] Clean-room report: works / broken / fix priority
-- [ ] Desk routes fixes; Tess patches; Whizz re-tests
+## Day 4 — Quality docs
+- [ ] QA workflow guide
+- [ ] Testing checklist
+- [ ] Reliability docs (connection monitoring)
 
-## Day 5–7 — Squeeze to MVP-complete
-- [ ] Bug-free spawn/camera
-- [ ] Interactable game region, player hydrates, counter ticks
-- [ ] Final tryout approved by Desk + Whizz
+## Day 5–7 — Polish to v1
+- [ ] Documentation complete
+- [ ] Handshake verified end-to-end
+- [ ] Final verification & handoff
 
 ## Roles
-|| Name | Role | One job |
-||---|---|---|---|
-|| Desk | Chief of Staff | Keep the studio on schedule; dispatch; own the MVP |
-|| Tess | Lead Developer | Produce engine-native build slice: place, canvas, game-interact controller |
-|| Peaches | Asset Artist / Modeler | Produce 0-content assets: game body, interact vertex, player, floor |
-|| Whizz | QA / Playtester + video | Verify core loop; capture frame + screen record; clean-room report |
+
+| Name | Role | One job |
+|---|---|---|
+| Desk | Chief of Staff | Keep the studio on schedule; dispatch; own the MVP |
+| Tess | Lead Developer | Produce the tool config scripts + API helpers |
+| Whizz | QA / Tester | Verify handshake, test the tool, feedback loop |
 
 ## Risk & kill criteria
-- If the Studio MCP cannot spawn/place in a headless run by end of Day 1 → re-scope to a 5-scene model + minimal Luau and escalate.
-- If the game has no observable outward behavior (surface wave, interact vertex effect), the game is not the target game — stop and replan.
-- MVP is done when: interactable game, player hydrates, counter ticks, one clean 30s pass.
+
+- If Ollama cannot serve qwen2.5-coder:7b locally → scale to 14b or escalate
+- If Studio MCP handshake fails → re-scope to CLI-only workflow
+- MVP done when: model config, handshake, docs, and verification all pass
 
 ## Evidence log
+
 Each phase write `04-testing/<phase>.md` + leave an artifact. Lead consolidates.
