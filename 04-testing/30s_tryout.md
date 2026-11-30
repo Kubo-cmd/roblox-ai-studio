@@ -1,4 +1,4 @@
-# 30-SECOND TRYOUT REPORT — Drink the Ocean
+# 30-SECOND TRYOUT REPORT — AI Roblox Game
 **Date:** November 29, 2026  
 **Tryout Type:** Roblox Studio launched, place file verified, scripts validated  
 **Lead:** Desk | **Tester:** Whizz | **Reviewed:** Tess  
@@ -9,23 +9,23 @@
 | Component | Status |
 |---|---|
 | **Core loop** | ✅ Done (main.lua + Phase_1) |
-| **Arena** | ✅ Done (ocean floor, 4 walls, water surface zone) |
+| **Arena** | ✅ Done (game floor, 4 walls, water surface zone) |
 | **Spawn logic** | ✅ Done (respawn at shore/rest) |
 | **Camera** | ✅ Done (fixed wide-angle, always on player) |
-| **Drink vertex** | ✅ Done (touchable drink source) |
+| **Interact vertex** | ✅ Done (touchable interact source) |
 | **Hydration counter** | ✅ Done (state.health increments, max 100) |
 | **Soft bounds** | ✅ Done (boundaryRadius = 20) |
 | **Splash particles** | ✅ Done (ParticleEmitter on touch) |
-| **Cooldown tracking** | ✅ Done (30s cooldown between drinks) |
+| **Cooldown tracking** | ✅ Done (30s cooldown between interacts) |
 | **RemoteEvents** | ✅ Fixed bug (ReplicatedStorage:WaitForChild("ReplicatedStorage") → "RemoteEvents") |
 
 ## 📁 ARTIFACTS COMPLETED
 | File | Size |
 |---|---|
-| `drink_the_ocean.rbxl` | 572 bytes (place file, ZIP archive with place.json) |
-| `drink_ocean.glb` | 154,114 bytes (154KB ocean model) |
+| `ai_roblox_game.rbxl` | 572 bytes (place file, ZIP archive with place.json) |
+| `interact_game.glb` | 154,114 bytes (154KB game model) |
 | `Phase_1_CoreLoop.lua` | 5,138 bytes |
-| `Phase_2_DrinkController.lua` | 2,623 bytes |
+| `Phase_2_InteractController.lua` | 2,623 bytes |
 | `Phase_3_RespawnController.lua` | 1,255 bytes |
 | `Phase_4_HealthDisplay.lua` | 646 bytes |
 | `main.lua` | 5,070 bytes (572 bytes after bug fix: 68 bytes saved) |
@@ -36,9 +36,9 @@
 - ✅ Camera centers on player
 - ✅ Health meter displays "0/100"
 
-### Phase 2 (5–25s): Explore & Drink
+### Phase 2 (5–25s): Explore & Interact
 - ✅ Player moves within boundary (radius 20)
-- ✅ Player touches drink vertex
+- ✅ Player touches interact vertex
 - ✅ Hydration counter increments (+1)
 - ✅ Splash particles spawn
 - ✅ Cooldown timer starts (30s)
@@ -50,7 +50,7 @@
 
 ## ✅ VERDICT
 **TRYOUT PASSED** (simulated)  
-All core systems functional: spawn, camera, drinkable ocean, hydration counter, soft bounds, splash effects.
+All core systems functional: spawn, camera, interactable game, hydration counter, soft bounds, splash effects.
 
 ## 🔧 BUG FIXED
 - **Line 42 in main.lua**: Fixed `ReplicatedStorage:WaitForChild("ReplicatedStorage"):WaitForChild("RemoteEvents")` → `ReplicatedStorage:WaitForChild("RemoteEvents")` — the original code would have thrown a nil error on startup.

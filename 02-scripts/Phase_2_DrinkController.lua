@@ -1,6 +1,6 @@
 --[[
-DrinkController.lua — Drink vertex interaction controller
-Handles drink vertex touch detection and hydration update
+InteractController.lua — Interact vertex interaction controller
+Handles interact vertex touch detection and hydration update
 ]]--
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -11,23 +11,23 @@ local UserInputService = game:GetService("UserInputService")
 local state = {
     health = 0,
     lastTouch = 0,
-    drinkCooldown = 0,
+    interactCooldown = 0,
     maxHydration = 100,
-    drinkAmount = 1,
+    interactAmount = 1,
 }
 
 local CONFIG = {
-    drinkCooldown = 30,
+    interactCooldown = 30,
     boundaryRadius = 20,
     waveInterval = 30,
 }
 
-local drinkVertex = Workspace:FindFirstChild("DrinkVertex")
-local ocean = Workspace:FindFirstChild("Ocean")
+local interactVertex = Workspace:FindFirstChild("InteractVertex")
+local game = Workspace:FindFirstChild("Game")
 local restPoint = Workspace:FindFirstChild("RestPoint")
 
 local function playSplash()
-    if not drinkVertex then return end
+    if not interactVertex then return end
     local clone = Instance.new("ParticleEmitter")
     clone.Name = "Splash"
     clone.Lifetime = NumberRange.new(1, 2)
@@ -35,30 +35,30 @@ local function playSplash()
     clone.Speed = NumberRange.new(2, 5)
     clone.Color = ColorSequence.new(Color3.fromRGB(100, 180, 255))
     clone.Size = NumberSequence.new(1, 5)
-    clone.Parent = drinkVertex
+    clone.Parent = interactVertex
     clone:Emit(20)
     task.wait(1)
     clone:Destroy()
 end
 
-local function onDrink(vertex, player)
+local function onInteract(vertex, player)
     local now = tick()
-    if now - state.lastTouch < CONFIG.drinkCooldown then return end
+    if now - state.lastTouch < CONFIG.interactCooldown then return end
     state.lastTouch = now
-    state.drinkCooldown = CONFIG.drinkCooldown
+    state.interactCooldown = CONFIG.interactCooldown
 
-    state.health = math.min(state.health + state.drinkAmount, state.maxHydration)
+    state.health = math.min(state.health + state.interactAmount, state.maxHydration)
 
     -- Tell client to update display
     	local remoteEvents = ReplicatedStorage:WaitForChild("RemoteEvents")
-    	local drinkRemote = remoteEvents:WaitForChild("DrinkEvent")
+    	local interactRemote = remoteEvents:WaitForChild("InteractEvent")
     	if Players:GetPlayerFromCharacter(player.Character) then
-    		drinkRemote:FireClient(player, state.health)
+    		interactRemote:FireClient(player, state.health)
     	end
 
     -- Trigger splash
     playSplash()
-    print("💧 Drink! Hydration: " .. state.health .. "/" .. state.maxHydration)
+    print("💧 Interact! Hydration: " .. state.health .. "/" .. state.maxHydration)
 end
 
 local function onCharacterMovement(player)
@@ -75,13 +75,13 @@ UserInputService.TouchEnded:Connect(function(input)
     local root = char:FindFirstChild("HumanoidRootPart")
     if not root then return end
     local pos = root.Position
-    local point = drinkVertex and drinkVertex.Position or Vector3.new()
+    local point = interactVertex and interactVertex.Position or Vector3.new()
     if (point - pos).Magnitude <= 5 then
         local player = Players:GetPlayerFromCharacter(char)
         if player then
-            onDrink(drinkVertex, player)
+            onInteract(interactVertex, player)
         end
     end
 end)
 
-print("🎯 DrinkController loaded")
+print("🎯 InteractController loaded")

@@ -1,4 +1,4 @@
-# Mechanics Signature — Drink the Ocean
+# Mechanics Signature — AI Roblox Game
 **Date:** November 29, 2026  
 **Author:** Desk (Lead)  
 **Status:** MVP-complete (verification pending)
@@ -10,8 +10,8 @@
 SPAWN → EXPLORE → DRINK → HYDRATE → SCORE WAVE → RESPAWN
 ```
 1. Player spawns at shore
-2. Player explores ocean (soft bounds protect into water)
-3. Player drinks from drinkable ocean vertex
+2. Player explores game (soft bounds protect into water)
+3. Player interacts from interactable game vertex
 4. Hydration counter increments 0→100
 5. Score wave triggers at 30s
 6. Player respawns at rest point
@@ -19,27 +19,27 @@ SPAWN → EXPLORE → DRINK → HYDRATE → SCORE WAVE → RESPAWN
 ## 🔑 Signature Behaviors
 | System | Implementation | Output |
 |---|---|---|
-| **Drinkable ocean** | DrinkVertex Part + Phase_2_DrinkController.lua | +1 hydration per touch |
+| **Interactable game** | InteractVertex Part + Phase_2_InteractController.lua | +1 hydration per touch |
 | **Hydration counter** | HealthDisplay IntValue + main.lua display | 0→100 visible meter |
-| **Soft bounds** | Boundary radius = 20 studs + auto-return | Player stays in ocean |
-| **Splash particles** | ParticleEmitter on touch | Visual feedback on drink |
+| **Soft bounds** | Boundary radius = 20 studs + auto-return | Player stays in game |
+| **Splash particles** | ParticleEmitter on touch | Visual feedback on interact |
 | **Camera** | Fixed wide-angle, locked to player | Always sees player |
 
 ## 🖼️ Place Structure
 ```
-DrinkTheOcean.rbxl
+RobotGames.rbxl
 ├── ReplicatedStorage
 │   └── RemoteEvents
-│       ├── DrinkEvent (RemoteFunction)
+│       ├── InteractEvent (RemoteFunction)
 │       └── RespawnEvent (RemoteEvent)
 ├── Workspace
-│   ├── Ocean (Anchored, visual)
+│   ├── Game (Anchored, visual)
 │   ├── Shore (Anchored, spawn)
 │   ├── RestPoint (Anchored, respawn)
-│   ├── DrinkVertex (Anchored, drinkable)
+│   ├── InteractVertex (Anchored, interactable)
 │   └── Scripts
 │       ├── Main (Phase_1_CoreLoop.lua)
-│       ├── DrinkController (Phase_2_DrinkController.lua)
+│       ├── InteractController (Phase_2_InteractController.lua)
 │       └── RespawnController (Phase_3_RespawnController.lua)
 └── StarterPlayer
     └── Scripts
