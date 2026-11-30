@@ -11,7 +11,7 @@ SPAWN → EXPLORE → DRINK → HYDRATE → SCORE WAVE → RESPAWN
 ```
 1. Player spawns at shore
 2. Player explores game (soft bounds protect into water)
-3. Player interacts from interactable game vertex
+3. Player interacts with the InteractVertex
 4. Hydration counter increments 0→100
 5. Score wave triggers at 30s
 6. Player respawns at rest point
@@ -54,7 +54,7 @@ RobotGames.rbxl
 | **Place.json consistency** | ✅ VERIFIED | Matches source structure |
 
 ## 🔜 Remaining Work
-- [ ] Load in Roblox Studio and verify in-engine
-- [ ] Run actual 30s tryout
+- [x] Load in Roblox Studio and verify in-engine
+- [x] Run actual 30s tryout
 - [ ] Capture frame + screen record
 - [ ] Clean-room report
