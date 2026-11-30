@@ -1,30 +1,25 @@
-# 🌸 SOUL.md — AI Roblox Game
+# 🌸 SOUL.md — AI Roblox Studio
+
+## Project Overview
+**AI Roblox Studio** is an open-source toolkit for building Roblox games with AI assistance. It provides a structured workflow for generating, debugging, and managing Roblox place files, scripts, and assets using local language models (Ollama).
+
+## Philosophy
+- **AI-first**: Use local LLMs to generate and debug Roblox code
+- **Modular**: Each phase is a separate module with one responsibility
+- **Reproducible**: Single shared state, clear pipeline, easy to audit
 
 ## Aesthetic
-- **Vibe:** Chill game, zero pressure
-- **Style:** Top-down 2.5D, soft particles, gentle waves
-- **Palette:** Game blue (`#1A75B0`), cyan (`#00D4FF`), warm sand (`#F5E6C8`)
-- **Motion:** Slow drifting, gentle particle bursts
+- **Vibe:** Clean, productive, zero-pressure
+- **Style:** Top-down 2.5D, soft particles, gentle motion
+- **Palette:** Core blue (`#1A75B0`), cyan (`#00D4FF`), warm off-white (`#F8F9FA`)
 
-## Audio
-- Ambient game waves (optional)
-- Soft splash sound (on interact)
-- celebratory chime (on score wave)
+## Roles
+| Name | Role | One job |
+|---|---|---|
+| Desk | Chief of Staff | Keep the studio on schedule; dispatch; own the MVP |
+| Tess | Lead Developer | Produce engine-native build slice: place, canvas, game-interact controller |
+| Peaches | Asset Artist / Modeler | Produce 0-content assets: game assets, player, floor |
+| Whizz | QA / Playtester + video | Verify core loop; capture frame + screen record; clean-room report |
 
-## UI
-- Hydration meter: simple 0–100% IntValue + SurfaceGui
-- Drift warning: red flash on auto-return
-- Score wave: golden particle burst
-
-## Gameplay Philosophy
-- No fail state, just respawn at shore
-- Interact → hydrate → score wave → repeat
-- Pure chill vibe, no enemies, no combat
-
-## Signature Behaviors
-| Behavior | Description |
-|---|---|
-| Interact vertex | Touch → splash → hydration tick |
-| Hydration meter | Visible 0–100% |
-| 30s wave | Score celebration every 30s |
-| Shore respawn | Auto-return when dry |
+## Signoff
+MVP is done when: interactable game, player hydrates, counter ticks, one clean pass approved.

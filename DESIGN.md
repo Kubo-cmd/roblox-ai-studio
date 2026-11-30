@@ -1,159 +1,86 @@
-# 🎨 DESIGN.md — AI Roblox Game Design System
+# 🎨 DESIGN.md — AI Roblox Studio Design System
+
+## Tool Overview
+**AI Roblox Studio** is a toolkit for building Roblox games with AI assistance. The design system covers the interface, workflow, and architecture for using local LLMs to generate, debug, and manage Roblox place files, scripts, and assets.
 
 ## Color Palette
-
 | Name | Hex | Usage |
 |---|---|---|
-| Game Base | `#1A75B0` | Main game color, UI backgrounds |
-| Game Deep | `#0D4F8B` | Deep water, shadows |
-| Cyan Accent | `#00D4FF` | Highlights, particles, interact vertex |
-| Warm Sand | `#F5E6C8` | UI text, backgrounds |
-| Score Gold | `#FFD700` | Score wave, celebrations |
-| Alert Red | `#FF6B6B` | Drift warnings |
+| Accent | `#1A75B0` | Main tool color, UI backgrounds |
+| Accent Deep | `#0D4F8B` | Deep shadows, secondary elements |
+| Cyan | `#00D4FF` | Highlights, interactive states |
+| Amber | `#F8F9FA` | UI text, backgrounds |
+| Golden | `#FFD700` | Score highlights, celebrations |
+| Alert | `#FF6B6B` | Error states |
 | Off-White | `#F8F9FA` | UI panels, text |
 | Dark Navy | `#0A1F33` | Background, depth |
 
 ## Typography
-
 | Element | Font | Size |
 |---|---|---|
-| Game text | Cute cute Sans (Roblox default) | Base |
+| Headings | Bold, rounded | Large |
+| Body text | Clean, legible | Medium |
+| Code blocks | Monospace | Medium |
 | UI labels | Bold, rounded | Large |
-| Health meter | Clean, legible | Medium |
-| Score wave text | Bubbly, playful | Extra large |
 
 ## Spacing & Layout
-
-- **Health meter:** Bottom-left or top-right corner, centered
-- **Drift warning:** Floating text above player, 1 second duration
-- **Score wave:** Center screen, particle burst + subtle text
-- **Particles:** Lifespan 1–3 seconds, radius 5–10 studs
+- **Code blocks:** Full-width, syntax highlighted
+- **Sections:** Clear 16px spacing between blocks
+- **UI panels:** Rounded corners (8px), subtle shadows
+- **Interactive elements:** Amber/cyan active states
 
 ## Animation
-
 | Element | Duration | Easing |
 |---|---|---|
-| Particle spawn | 0.1s ramp | Ease Out |
-| Splash burst | 0.5s | Spring |
-| Score wave celebration | 2s | Bounce Out |
-| Drift warning flash | 1s | Fade |
+| Code block highlight | 0.1s ramp | Ease Out |
+| Panel expansion | 0.3s | Spring |
+| Interactive feedback | 0.1s | Ease Out |
+| Error flash | 0.5s | Fade |
 
 ## Audio Design
-
 | Event | Sound | Volume |
 |---|---|---|
-| Interact → Splash | Soft water splash | 0.5 |
-| Score wave → Chime | Happy little ding | 0.7 |
-| Respawn → Soft thud | Gentle landing | 0.4 |
-| Ambient | Game waves (optional) | -40 dB |
+| Code generation complete | Soft chime | 0.5 |
+| Error detected | Alert tone | 0.7 |
+| Success | Celebratory ding | 0.4 |
+| Ambient | Optional background | -40 dB |
 
 ## UI Components
-
-### Hydration Meter
-```
-[██████░░░░░░░░░░░░░░░░] 35%
-```
-- Starts at 0%, fills to 100%
-- Red → Orange → Yellow → Green at thresholds
-- Updates via IntValue → SurfaceGui client
-
-### Drift Warning
-- A red flash above the player's head
-- "⚠️ You're drifting!" text (1 second)
-- Auto-resolves with a soft snap back to shore
-
-### Score Wave
-- Golden particle burst (rate 50)
-- "🎉 SCORE WAVE!" text (3 seconds)
-- Score: # of interacts + time bonus
-
-## Particles
-
-### Splash Effect (on interact)
+### Code Block
 ```lua
-{
-    Name = "Splash",
-    Lifetime = NumberRange.new(1, 2),
-    Rate = 20,
-    Speed = NumberRange.new(2, 5),
-    Color = ColorSequence.new(Color3.fromRGB(100, 180, 255)),
-    Size = NumberSequence.new(1, 5),
-}
+-- Generated code with syntax highlighting
+local function generateScript(task)
+    local model = readModelConfig()
+    return ollama.chat(model, { prompt = task })
+end
 ```
+- Light/dark theme toggle
+- Copy button
+- Error highlighting
 
-### Score Wave Effect
-```lua
-{
-    Name = "ScoreWave",
-    Lifetime = NumberRange.new(1, 3),
-    Rate = 50,
-    Color = ColorSequence.new(Color3.fromRGB(255, 200, 100)),
-    Size = NumberSequence.new(1, 10),
-}
-```
+### Model Selector
+- Dropdown to choose local LLM
+- Shows battery/health status
+- Model download progress
 
-### Ambient Game
-- Base particle: gentle water shimmer
-- Rate: 5–10
-- Color: `#1A75B0`
-- Size: 0.5–2
+### Workflow Steps
+1. Describe task in natural language
+2. AI generates code
+3. User reviews + debugs
+4. Test in Studio
+5. Iterate
 
-## Game States
-
-| State | Player State | UI State | Camera |
-|---|---|---|---|
-| Start | At shore, dry | Empty meter | Wide angle |
-| Exploring | Moving, hydrated | Meter fills | Follows player |
-| Interacting | At interact vertex | Meter fills | Same |
-| Score Wave | Celebrating | Gold particles | Same |
-| Drift | Auto-returning | Red flash | Snaps back |
-| Respawn | At shore, dry | Empty meter | Wide angle |
-
-## Signature Interactions
-
-### Interact Vertex
-- A glowing blue crystal/point in the game
-- Click/touch → splash + hydration tick
-- Glow intensifies when close
-- Visually distinct from game
-
-### Rest Point
-- Where you spawn
-- Shore with warm sand color
-- Soft golden particles at respawn
-
-### Game Floor
-- Dark blue with sand patches
-- Non-playable, just visual
-- Texture: subtle wave pattern
-
-## Visual Effects
-
-- **Water shimmer:** Gentle particle shimmer on surface
-- **Interact sparkle:** Bright cyan sparkle when interacting
-- **Score wave explosion:** Golden burst radiating outward
-- **Drift warning:** Red flash + warning text
-- **Respawn:** Warm sand particles + soft screen flash
-
-## Accessibility
-
-- High contrast colors
-- Text-based UI (no icons alone)
-- Clear feedback on all actions
-- Respawn avoids harsh punishment
-
-## Responsive
-
-- UI scales with window size
-- Camera adjusts for different viewports
-- Particles scale proportionally
+## Design Principles
+- **Readable code:** Generated code follows Roblox Luau conventions
+- **Local-first:** No cloud, no API keys, fully private
+- **Reproducible:** Single shared state, clear pipeline
+- **Accessible:** High contrast, clear feedback, keyboard navigation
 
 ## Platform Notes
-
 - **Roblox Studio:** Debug build
-- **Mobile:** Touch-friendly, larger UI targets
-- **Console:** Adaptive controls if applicable
+- **Terminal:** CLI for model config and status
+- **Browser:** Ollama UI (if using OpenWebUI)
 
 ---
 
-*Design by LYTA.EXE — AI Roblox Game ✨🌊*
+*Design by LYTA.EXE — AI Roblox Studio ✨*

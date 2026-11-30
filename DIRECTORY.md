@@ -1,31 +1,31 @@
-# Roblox AI Studio
+# 🤖 AI Roblox Studio
 
 Repo root: `/Users/test/lyta-workspace/roblox-ai-studio/`
 
 ## Layout
 
 ```
-00-plan/        Target game + mechanics spec
-01-places/      Place .rbxl + spawn/props ordering
-02-scripts/     Luau modules (one concern per file)
-03-assets/      (placeholder dir, no files yet)
-04-testing/     Evidence logs + QA reports + captures
-05-docs/        Mechanics signature + engine notes
-SOUL.md         Project brief (this file is the crew's north star)
-PLAN.md         Day schedule + kill criteria
-DIRECTORY.md    This file
+.
+├── README.md          Build instructions + quick start
+├── CONTRIBUTING.md    Workflow + contribution standards
+├── DESIGN.md          Design system + UI components
+├── SOUL.md            Project brief (this file)
+├── PLAN.md            Day schedule + kill criteria
+├── DIRECTORY.md       This file
+├── .gitignore         Git ignore rules (Node/JS)
+├── start-local-ai.sh  Launcher for Ollama + local AI hub
+└── 03-assets/         Roblox Studio template + place files
+    └── (project.project.json)  Rojo manifest
 ```
 
 ## Current State
 
-- **Entry point**: `project.project.json` (Rojo manifest)
-- **Core scripts**: `Phase_1_CoreLoop.lua`, `Phase_2_InteractController.lua`, `Phase_3_RespawnController.lua`
-- **Design**: `DESIGN.md`, `SOUL.md`, `README.md`
-- **Docs**: `04-testing/`, `05-docs/`
+- **Entry point**: `03-assets/` (Roblox Studio template + Rojo manifest)
+- **Docs**: `README.md`, `CONTRIBUTING.md`, `DESIGN.md`, `SOUL.md`, `PLAN.md`
+- **Config**: `.gitignore`, `.ollama-model`
 
 ## Conventions
 
-- Project manifest: `project.project.json` (for `rojo serve`)
-- Script files: `02-scripts/Phase_<n>_<topic>.lua`
-- QA logs: `04-testing/<phase>_<who>.md`
-- All evidence paths are named, not paragraph prose.
+- Model config: `.ollama-model` (one model per repo)
+- Launcher: `start-local-ai.sh` (Ollama + local AI hub)
+- Place files: `03-assets/` (Rojo manifest)
