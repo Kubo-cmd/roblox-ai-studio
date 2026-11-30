@@ -1,12 +1,12 @@
-# 🤝 Contributing to Drink the Ocean
+# 🤝 Contributing to AI Roblox Game
 
-Thanks for your interest in improving Drink the Ocean! This document covers the basics for contributors.
+Thanks for your interest in improving AI Roblox Game! This document covers the basics for contributors.
 
 ---
 
 ## 📋 Project Overview
 
-**Drink the Ocean** is a minimal Roblox experience built with Luau and Rojo. The player spawns at a shore, explores an infinite ocean floor, and drinks from a water source to hydrate. Every 30 seconds, a score wave celebrates progress, then the player respawns at the shore.
+**AI Roblox Game** is a minimal Roblox experience built with Luau and Rojo. The player spawns at a shore, explores an infinite game floor, and interacts from a water source to hydrate. Every 30 seconds, a score wave celebrates progress, then the player respawns at the shore.
 
 ---
 
@@ -16,8 +16,8 @@ Thanks for your interest in improving Drink the Ocean! This document covers the 
 roblox-ai-studio/
 ├── project.json                  # Main Rojo manifest (entry point)
 ├── 02-scripts/
-│   ├── Phase_1_CoreLoop.lua      # Main controller: spawn, drink, timer, drift
-│   ├── Phase_2_DrinkController.lua # Drink vertex interaction + hydration
+│   ├── Phase_1_CoreLoop.lua      # Main controller: spawn, interact, timer, drift
+│   ├── Phase_2_InteractController.lua # Interact vertex interaction + hydration
 │   └── Phase_3_RespawnController.lua # Shore respawn logic
 ├── 01-places/
 │   └── 01-arena.md               # Arena specification
@@ -58,10 +58,10 @@ cd roblox-ai-studio
 
 ```bash
 # Build the place file
-rojo build -o DrinkTheOcean.rbxlx
+rojo build -o RobotGames.rbxlx
 
 # Open in Roblox Studio
-# File → Open → DrinkTheOcean.rbxlx
+# File → Open → RobotGames.rbxlx
 
 # Start the Rojo server for live editing
 rojo serve
@@ -83,20 +83,20 @@ rojo serve
 
 ```lua
 -- Good
-local function onDrink(vertex, player)
+local function onInteract(vertex, player)
     local now = tick()
-    if now - state.lastTouch < CONFIG.drinkCooldown then
+    if now - state.lastTouch < CONFIG.interactCooldown then
         return
     end
     state.lastTouch = now
-    state.health = math.min(state.health + state.drinkAmount, state.maxHydration)
+    state.health = math.min(state.health + state.interactAmount, state.maxHydration)
 end
 
 -- Bad
-local function onDrink(vertex, player)
-  if tick() - state.lastTouch < CONFIG.drinkCooldown then return end
+local function onInteract(vertex, player)
+  if tick() - state.lastTouch < CONFIG.interactCooldown then return end
   state.lastTouch = tick()
-  state.health += state.drinkAmount
+  state.health += state.interactAmount
 end
 ```
 
@@ -105,7 +105,7 @@ end
 Each phase should be a separate script:
 
 - `Phase_1_CoreLoop.lua` — Main controller (spawn, timer, drift)
-- `Phase_2_DrinkController.lua` — Drink vertex interaction
+- `Phase_2_InteractController.lua` — Interact vertex interaction
 - `Phase_3_RespawnController.lua` — Shore respawn logic
 
 ---
@@ -123,7 +123,7 @@ This starts a server on `localhost:54321`. Roblox Studio will automatically sync
 ### Build Mode
 
 ```bash
-rojo build -o DrinkTheOcean.rbxlx
+rojo build -o RobotGames.rbxlx
 ```
 
 This creates a place file you can double-click to open in Roblox Studio.
@@ -134,17 +134,17 @@ This creates a place file you can double-click to open in Roblox Studio.
 
 ### Manual Testing Steps
 
-1. Build: `rojo build -o DrinkTheOcean.rbxlx`
+1. Build: `rojo build -o RobotGames.rbxlx`
 2. Open in Roblox Studio
 3. Play mode → watch hydration meter
-4. Touch `DrinkVertex` to drink
+4. Touch `InteractVertex` to interact
 5. Wait 30s for score wave
 6. Try drifting beyond 20 studs
 
 ### What to Test
 
 - [ ] Player spawns at shore (dry)
-- [ ] Hydration meter fills when drinking
+- [ ] Hydration meter fills when interacting
 - [ ] Score wave fires at 30s
 - [ ] Player respawns when dry
 - [ ] Drift auto-return works
@@ -158,7 +158,7 @@ This creates a place file you can double-click to open in Roblox Studio.
 
 | Name | Hex | Usage |
 |------|-----|-------|
-| Ocean Base | `#1A75B0` | Main ocean, UI backgrounds |
+| Game Base | `#1A75B0` | Main game, UI backgrounds |
 | Cyan Accent | `#00D4FF` | Highlights, particles |
 | Warm Sand | `#F5E6C8` | UI text, backgrounds |
 | Score Gold | `#FFD700` | Score wave celebrations |
@@ -191,7 +191,7 @@ Feature requests are welcome! Please:
 
 1. Check existing issues first
 2. Describe the use case
-3. Explain how it fits the "chill ocean" vibe
+3. Explain how it fits the "chill game" vibe
 4. Provide mockups if possible
 
 ---

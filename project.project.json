@@ -1,5 +1,5 @@
 {
-  "name": "DrinkTheOcean",
+  "name": "RobotGames",
   "tree": {
     "$className": "DataModel",
     "Lighting": {
@@ -39,7 +39,7 @@
       "StarterPlayerScripts": {
         "$className": "Folder",
         "Client": {
-          "$path": "./02-scripts/Phase_2_DrinkController.lua"
+          "$path": "./02-scripts/Phase_2_InteractController.lua"
         }
       }
     },
@@ -67,7 +67,7 @@
           ]
         }
       },
-      "Ocean": {
+      "Game": {
         "$className": "Part",
         "$properties": {
           "Anchored": false,

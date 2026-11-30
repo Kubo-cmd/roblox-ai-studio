@@ -1,13 +1,13 @@
 --[[
-main.lua — Drink the Ocean
-Core loop: spawn → explore → drink → hydration meter → score wave → respawn
+main.lua — AI Roblox Game
+Core loop: spawn → explore → interact → hydration meter → score wave → respawn
 ]]--
 
 -- Config
 local CONFIG = {
-	drinkCooldown = 30,          -- seconds between drinks
+	interactCooldown = 30,          -- seconds between interacts
 	timerMax = 30,              -- seconds to show score wave
-	hydrationPerDrink = 1,      -- hydration units per drink
+	hydrationPerInteract = 1,      -- hydration units per interact
 	maxHydration = 100,         -- max hydration
 	boundaryRadius = 20,        -- studs from rest point before auto-return
 }
@@ -23,7 +23,7 @@ local state = {
 	driver = nil,
 	health = 0,
 	timer = 0,
-	drinkCooldown = 0,
+	interactCooldown = 0,
 	lastTouch = 0,
 	splash = nil,
 	waving = false,
@@ -31,20 +31,20 @@ local state = {
 }
 
 -- Find the core parts
-local ocean = Workspace:FindFirstChild("Ocean")
+local game = Workspace:FindFirstChild("Game")
 local shore = Workspace:FindFirstChild("Shore")
 local restPoint = Workspace:FindFirstChild("RestPoint")
-local drinkVertex = Workspace:FindFirstChild("DrinkVertex")
+local interactVertex = Workspace:FindFirstChild("InteractVertex")
 
 -- Make sure the environment parts are visible
-if ocean then ocean.Transparency = 0 end
+if game then game.Transparency = 0 end
 if shore then shore.Transparency = 0 end
 if restPoint then restPoint.Transparency = 0 end
-if drinkVertex then drinkVertex.Transparency = 0 end
+if interactVertex then interactVertex.Transparency = 0 end
 
 -- Remote events
 local remoteEvents = ReplicatedStorage:WaitForChild("RemoteEvents")
-local drinkEvent = remoteEvents:WaitForChild("DrinkEvent")
+local interactEvent = remoteEvents:WaitForChild("InteractEvent")
 local respawnEvent = remoteEvents:WaitForChild("RespawnEvent")
 
 -- Hydratation display (client)
@@ -68,7 +68,7 @@ local function playSplash()
 		clone.Rate = 20
 		clone.Speed = NumberRange.new(2, 5)
 		clone.Color = ColorSequence.new(Color3.fromRGB(100, 180, 255))
-		clone.Parent = drinkVertex
+		clone.Parent = interactVertex
 	end
 end
 
@@ -102,12 +102,12 @@ local function onTimerTick()
 	end
 end
 
--- Handle drink from water surface
-local function onDrink(vertex)
+-- Handle interact from water surface
+local function onInteract(vertex)
 	local now = tick()
-	if now - state.lastTouch < CONFIG.drinkCooldown then return end
+	if now - state.lastTouch < CONFIG.interactCooldown then return end
 	state.lastTouch = now
-	state.drinkCooldown = CONFIG.drinkCooldown
+	state.interactCooldown = CONFIG.interactCooldown
 
 	-- Increment hydration
 	state.health = math.min(state.health + 1, CONFIG.maxHydration)
@@ -141,8 +141,8 @@ end
 -- Main loop
 game:GetService("RunService").Heartbeat:Connect(function(dt)
 	-- Update cooldown
-	if state.drinkCooldown > 0 then
-		state.drinkCooldown = state.drinkCooldown - dt
+	if state.interactCooldown > 0 then
+		state.interactCooldown = state.interactCooldown - dt
 	end
 
 	-- Update health display (client)
@@ -160,19 +160,19 @@ game:GetService("RunService").Heartbeat:Connect(function(dt)
 
 end)
 
--- Client-side: touch input for drinking
+-- Client-side: touch input for interacting
 UserInputService.TouchEnded:Connect(function(input)
 	local char = input.Parent
 	local root = char:FindFirstChild("HumanoidRootPart")
 	local pos = root and root.Position or (char:FindFirstChild("Head") and char.Head.Position) or Vector3.new()
-	local point = drinkVertex and drinkVertex.Position or pos
+	local point = interactVertex and interactVertex.Position or pos
 	if (point - pos).Magnitude <= 5 then
 		local player = game.Players:GetPlayerFromCharacter(char)
 		if player then
 			state.player = player
-			onDrink(drinkVertex)
+			onInteract(interactVertex)
 		end
 	end
 end)
 
-print("🚀 Drink the Ocean loaded. Core loop ready.")
+print("🚀 AI Roblox Game loaded. Core loop ready.")

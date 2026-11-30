@@ -1,12 +1,12 @@
-# 🎨 DESIGN.md — Drink the Ocean Design System
+# 🎨 DESIGN.md — AI Roblox Game Design System
 
 ## Color Palette
 
 | Name | Hex | Usage |
 |---|---|---|
-| Ocean Base | `#1A75B0` | Main ocean color, UI backgrounds |
-| Ocean Deep | `#0D4F8B` | Deep water, shadows |
-| Cyan Accent | `#00D4FF` | Highlights, particles, drink vertex |
+| Game Base | `#1A75B0` | Main game color, UI backgrounds |
+| Game Deep | `#0D4F8B` | Deep water, shadows |
+| Cyan Accent | `#00D4FF` | Highlights, particles, interact vertex |
 | Warm Sand | `#F5E6C8` | UI text, backgrounds |
 | Score Gold | `#FFD700` | Score wave, celebrations |
 | Alert Red | `#FF6B6B` | Drift warnings |
@@ -42,10 +42,10 @@
 
 | Event | Sound | Volume |
 |---|---|---|
-| Drink → Splash | Soft water splash | 0.5 |
+| Interact → Splash | Soft water splash | 0.5 |
 | Score wave → Chime | Happy little ding | 0.7 |
 | Respawn → Soft thud | Gentle landing | 0.4 |
-| Ambient | Ocean waves (optional) | -40 dB |
+| Ambient | Game waves (optional) | -40 dB |
 
 ## UI Components
 
@@ -65,11 +65,11 @@
 ### Score Wave
 - Golden particle burst (rate 50)
 - "🎉 SCORE WAVE!" text (3 seconds)
-- Score: # of drinks + time bonus
+- Score: # of interacts + time bonus
 
 ## Particles
 
-### Splash Effect (on drink)
+### Splash Effect (on interact)
 ```lua
 {
     Name = "Splash",
@@ -92,7 +92,7 @@
 }
 ```
 
-### Ambient Ocean
+### Ambient Game
 - Base particle: gentle water shimmer
 - Rate: 5–10
 - Color: `#1A75B0`
@@ -104,25 +104,25 @@
 |---|---|---|---|
 | Start | At shore, dry | Empty meter | Wide angle |
 | Exploring | Moving, hydrated | Meter fills | Follows player |
-| Drinking | At drink vertex | Meter fills | Same |
+| Interacting | At interact vertex | Meter fills | Same |
 | Score Wave | Celebrating | Gold particles | Same |
 | Drift | Auto-returning | Red flash | Snaps back |
 | Respawn | At shore, dry | Empty meter | Wide angle |
 
 ## Signature Interactions
 
-### Drink Vertex
-- A glowing blue crystal/point in the ocean
+### Interact Vertex
+- A glowing blue crystal/point in the game
 - Click/touch → splash + hydration tick
 - Glow intensifies when close
-- Visually distinct from ocean
+- Visually distinct from game
 
 ### Rest Point
 - Where you spawn
 - Shore with warm sand color
 - Soft golden particles at respawn
 
-### Ocean Floor
+### Game Floor
 - Dark blue with sand patches
 - Non-playable, just visual
 - Texture: subtle wave pattern
@@ -130,7 +130,7 @@
 ## Visual Effects
 
 - **Water shimmer:** Gentle particle shimmer on surface
-- **Drink sparkle:** Bright cyan sparkle when drinking
+- **Interact sparkle:** Bright cyan sparkle when interacting
 - **Score wave explosion:** Golden burst radiating outward
 - **Drift warning:** Red flash + warning text
 - **Respawn:** Warm sand particles + soft screen flash
@@ -156,4 +156,4 @@
 
 ---
 
-*Design by LYTA.EXE — Drink the Ocean ✨🌊*
+*Design by LYTA.EXE — AI Roblox Game ✨🌊*
