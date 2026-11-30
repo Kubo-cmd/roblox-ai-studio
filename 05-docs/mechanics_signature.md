@@ -7,7 +7,7 @@
 
 ## 🎯 Core Loop
 ```
-SPAWN → EXPLORE → DRINK → HYDRATE → SCORE WAVE → RESPAWN
+SPAWN → EXPLORE → INTERACT → HYDRATE → SCORE WAVE → RESPAWN
 ```
 1. Player spawns at shore
 2. Player explores game (soft bounds protect into water)
