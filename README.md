@@ -12,6 +12,19 @@ A collection of tools and scripts for building Roblox games with AI assistance �
 - **Phase 2**: Interactive elements
 - **Phase 3**: Auto-return when out of health
 
+## Live example: Drink the Ocean
+
+This folder is the showcase; the working game lives in
+[`../game-testing/Drink_the_Ocean/`](../game-testing/Drink_the_Ocean). The tour:
+
+1. **Mechanics brief (AI-written plan)** — [00-mechanics.md](../game-testing/Drink_the_Ocean/00-plan/00-mechanics.md): core loop, hydration and respawn rules.
+2. **Place design** — [01-arena.md](../game-testing/Drink_the_Ocean/01-places/01-arena.md): the arena layout the AI drafted.
+3. **Luau scripts** — exhibit copies in [02-scripts/](02-scripts/) here, generated phase by phase.
+4. **Built place** — `../drink-the-ocean/build/DrinkTheOcean.rbxlx` (tracked build artifact).
+5. **Tryout test** — [30s_tryout.md](../game-testing/Drink_the_Ocean/04-testing/30s_tryout.md): how the build is play-tested.
+
+Mechanics signature: [mechanics_signature.md](../game-testing/Drink_the_Ocean/05-docs/mechanics_signature.md).
+
 ## Quick Start
 
 ### Prerequisites

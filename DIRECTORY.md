@@ -2,30 +2,29 @@
 
 Repo root: `/Users/test/lyta-workspace/roblox-ai-studio/`
 
-## Layout
+## Layout (tracked)
 
 ```
 .
-├── README.md          Build instructions + quick start
+├── README.md          Showcase + tour of the live example
 ├── CONTRIBUTING.md    Workflow + contribution standards
 ├── DESIGN.md          Design system + UI components
-├── SOUL.md            Project brief (this file)
+├── SOUL.md            Project brief
 ├── PLAN.md            Day schedule + kill criteria
 ├── DIRECTORY.md       This file
-├── .gitignore         Git ignore rules (Node/JS)
-├── start-local-ai.sh  Launcher for Ollama + local AI hub
-└── 03-assets/         Roblox Studio template + place files
-    └── (project.project.json)  Rojo manifest
+├── .gitignore         Git ignore rules
+└── 02-scripts/        Exhibit Luau scripts (copies for reading;
+                       canonical project in ../game-testing/Drink_the_Ocean/)
 ```
 
 ## Current State
 
-- **Entry point**: `03-assets/` (Roblox Studio template + Rojo manifest)
+- **Showcase entry point**: this folder — explains how an AI builds Roblox games
+- **Live example**: `../game-testing/Drink_the_Ocean/` (canonical project)
 - **Docs**: `README.md`, `CONTRIBUTING.md`, `DESIGN.md`, `SOUL.md`, `PLAN.md`
-- **Config**: `.gitignore`, `.ollama-model`
 
 ## Conventions
 
-- Model config: `.ollama-model` (one model per repo)
-- Launcher: `start-local-ai.sh` (Ollama + local AI hub)
-- Place files: `03-assets/` (Rojo manifest)
+- Exhibits here are copies for reading; canonical sources live in the game project.
+- Model config (`.ollama-model`) and the local AI launcher live with the local AI hub, not in this folder.
+- Place files are built with Rojo from the canonical project; see `README.md`.
