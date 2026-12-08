@@ -1,6 +1,6 @@
 # 🤖 AI Roblox Studio
 
-Repo root: `/Users/test/lyta-workspace/roblox-ai-studio/`
+Repo root: `roblox-ai-studio/`
 
 ## Layout (tracked)
 
